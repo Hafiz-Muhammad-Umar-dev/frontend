@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCart from "@/components/AddToCart";
 import ProductCard from "@/components/ProductCard";
-import { PRODUCTS, getProduct, formatPrice } from "@/lib/products";
+import { getAllProducts, getProduct, formatPrice } from "@/lib/products";
 
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ id: String(p.id) }));
+  return getAllProducts().map((p) => ({ id: String(p.id) }));
 }
 
 export function generateMetadata({ params }: { params: { id: string } }) {
@@ -17,7 +17,7 @@ export function generateMetadata({ params }: { params: { id: string } }) {
 export default function ProductPage({ params }: { params: { id: string } }) {
   const p = getProduct(Number(params.id));
   if (!p) notFound();
-  const related = PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
+  const related = getAllProducts().filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
 
   return (
     <div className="max-w-[1450px] mx-auto px-6 lg:px-12 py-10">

@@ -413,7 +413,7 @@ export const PRODUCTS: Product[] = [
     fabric: "Chiffon with Silk Dupatta",
     description: "Stunning festive wear featuring glistening embellishments and intricate thread work.",
   },
-  // 31-60 (Extra curated variety for all categories & brands)
+  // 31-60
   {
     id: 31,
     name: "Khaadi Summer Sunset Unstitched 3-Piece",
@@ -752,6 +752,10 @@ export const PRODUCTS: Product[] = [
     description: "Stunning winter velvet outfit paired with a gorgeous embroidered shawl.",
   },
 ];
+
+export const getAllProducts = (): Product[] => {
+  return PRODUCTS;
+};
 
 export const formatPrice = (n: number) => `AED ${n.toLocaleString("en-US")}`;
 export const getProduct = (id: number) => PRODUCTS.find((p) => p.id === id);

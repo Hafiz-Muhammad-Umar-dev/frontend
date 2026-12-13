@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import HeroSection from "@/components/HeroSection";
 import ProductCard from "@/components/ProductCard";
-import { PRODUCTS, CATEGORIES } from "@/lib/products";
+import { getAllProducts, CATEGORIES } from "@/lib/products";
 
 const MARQUEE = [
   "The art of dressing well",
@@ -36,6 +36,7 @@ const BENEFITS = [
 ];
 
 export default function Home() {
+  const products = getAllProducts();
   return (
     <main className="bg-[#FAF9F6] text-[#30251F]">
 
@@ -218,7 +219,7 @@ export default function Home() {
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-9 sm:gap-x-6 sm:gap-y-12">
 
-            {PRODUCTS.slice(0, 4).map((product) => (
+            {products.slice(0, 4).map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}

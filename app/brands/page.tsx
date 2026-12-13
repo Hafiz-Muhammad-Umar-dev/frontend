@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRANDS, PRODUCTS } from "@/lib/products";
+import { BRANDS, getAllProducts } from "@/lib/products";
 
 export const metadata = {
   title: "Pakistani Fashion Brands",
@@ -19,7 +19,7 @@ export default function BrandsPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {BRANDS.map((brand) => {
-          const count = PRODUCTS.filter((p) => p.brand === brand).length;
+          const count = getAllProducts().filter((p) => p.brand === brand).length;
           return (
             <Link
               key={brand}

@@ -2,11 +2,11 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { useStore } from "@/components/StoreProvider";
-import { PRODUCTS } from "@/lib/products";
+import { getAllProducts } from "@/lib/products";
 
 export default function WishlistPage() {
   const { wishlist } = useStore();
-  const items = PRODUCTS.filter((p) => wishlist.includes(p.id));
+  const items = getAllProducts().filter((p) => wishlist.includes(p.id));
   return (
     <div className="max-w-[1450px] mx-auto px-6 lg:px-12 py-14">
       <h1 className="font-serif text-4xl sm:text-5xl">Wishlist</h1>
