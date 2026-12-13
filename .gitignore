@@ -1,0 +1,14 @@
+@"
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+"@ | Set-Content .gitignore
