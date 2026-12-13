@@ -14,7 +14,6 @@ export type OrderItem = {
   quantity: number;
   price: number;
 };
-
 export type Order = {
   id: string;
   customer: string;

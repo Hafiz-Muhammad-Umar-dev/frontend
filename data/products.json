@@ -1,22 +1,5 @@
 [
   {
-    "id": 61,
-    "name": "umar",
-    "brand": "Khaadi",
-    "price": 350,
-    "category": "unstitched",
-    "image": "/uploads/product-1797200314718-523908570.jpg",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "description": "null",
-    "fabric": "Premium Fabric"
-  },
-  {
     "id": 1,
     "name": "Embroidered Ivory Lawn Ensemble",
     "brand": "Khaadi",

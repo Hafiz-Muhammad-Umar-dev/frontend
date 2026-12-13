@@ -1,7 +1,10 @@
 
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { getAllProducts, CATEGORIES, BRANDS } from "@/lib/products";
+import { CATEGORIES, BRANDS } from "@/lib/products";
+import { getStoredProducts } from "@/lib/storage";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Shop Collections",
@@ -32,7 +35,7 @@ export default function Shop({ searchParams }: ShopProps) {
 
   // Show ALL products on every filter.
   // Category, brand and search will not remove products.
-  let list = [...getAllProducts()];
+  let list = [...getStoredProducts()];
 
   // Sorting
   if (sort === "low") {

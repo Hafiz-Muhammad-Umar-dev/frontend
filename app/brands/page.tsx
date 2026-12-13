@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { BRANDS, getAllProducts } from "@/lib/products";
+import { BRANDS } from "@/lib/products";
+import { getStoredProducts } from "@/lib/storage";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Pakistani Fashion Brands",
@@ -7,6 +10,7 @@ export const metadata = {
 };
 
 export default function BrandsPage() {
+  const products = getStoredProducts();
   return (
     <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-16">
       <div className="text-center max-w-2xl mx-auto mb-16">
@@ -19,7 +23,7 @@ export default function BrandsPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {BRANDS.map((brand) => {
-          const count = getAllProducts().filter((p) => p.brand === brand).length;
+          const count = products.filter((p) => p.brand === brand).length;
           return (
             <Link
               key={brand}

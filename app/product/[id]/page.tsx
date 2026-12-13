@@ -3,21 +3,25 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCart from "@/components/AddToCart";
 import ProductCard from "@/components/ProductCard";
-import { getAllProducts, getProduct, formatPrice } from "@/lib/products";
+import { formatPrice } from "@/lib/products";
+import { getStoredProducts } from "@/lib/storage";
+
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
-  return getAllProducts().map((p) => ({ id: String(p.id) }));
+  return getStoredProducts().map((p) => ({ id: String(p.id) }));
 }
 
 export function generateMetadata({ params }: { params: { id: string } }) {
-  const p = getProduct(Number(params.id));
+  const p = getStoredProducts().find((x) => x.id === Number(params.id));
   return { title: p?.name ?? "Product" };
 }
 
 export default function ProductPage({ params }: { params: { id: string } }) {
-  const p = getProduct(Number(params.id));
+  const products = getStoredProducts();
+  const p = products.find((x) => x.id === Number(params.id));
   if (!p) notFound();
-  const related = getAllProducts().filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
+  const related = products.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
 
   return (
     <div className="max-w-[1450px] mx-auto px-6 lg:px-12 py-10">

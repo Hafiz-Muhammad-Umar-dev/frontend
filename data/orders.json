@@ -1,60 +1,24 @@
 [
   {
-    "id": "IMP-447841",
-    "customer": "Umar",
-    "email": "umarshabbir.ai@gmail.com",
+    "id": "IMP-440321",
+    "customer": "ali",
+    "email": "ali@gmail.com",
     "phone": "03072502073",
-    "address": "malir karachi",
+    "address": "alincnals",
     "city": "karachi",
-    "postal": "323243",
+    "postal": "37289389",
     "date": "14 Dec 2026",
-    "subtotal": 1340,
+    "subtotal": 850,
     "shipping": 350,
-    "total": 1690,
-    "status": "Cancelled",
+    "total": 1200,
+    "status": "Pending",
     "items": [
-      {
-        "id": 59,
-        "name": "Zaha Luxury Unstitched Lawn",
-        "size": "M",
-        "quantity": 1,
-        "price": 490
-      },
       {
         "id": 2,
         "name": "Crimson Chiffon Luxury Suit",
         "size": "S",
         "quantity": 1,
         "price": 850
-      }
-    ]
-  },
-  {
-    "id": "IMP-1001",
-    "customer": "Ayesha Khan",
-    "email": "ayesha@example.com",
-    "phone": "03001234567",
-    "address": "DHA Phase 6, Karachi",
-    "city": "Karachi",
-    "date": "14 Dec 2026",
-    "subtotal": 7500,
-    "shipping": 350,
-    "total": 7850,
-    "status": "Cancelled",
-    "items": [
-      {
-        "id": 1,
-        "name": "Embroidered Ivory Lawn Ensemble",
-        "size": "M",
-        "quantity": 1,
-        "price": 350
-      },
-      {
-        "id": 3,
-        "name": "Sapphire Bloom 3-Piece Printed Suit",
-        "size": "S",
-        "quantity": 1,
-        "price": 290
       }
     ]
   }

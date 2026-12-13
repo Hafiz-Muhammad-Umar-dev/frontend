@@ -3,7 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import HeroSection from "@/components/HeroSection";
 import ProductCard from "@/components/ProductCard";
-import { getAllProducts, CATEGORIES } from "@/lib/products";
+import { CATEGORIES } from "@/lib/products";
+import { getStoredProducts } from "@/lib/storage";
+
+export const dynamic = "force-dynamic";
 
 const MARQUEE = [
   "The art of dressing well",
@@ -36,7 +39,7 @@ const BENEFITS = [
 ];
 
 export default function Home() {
-  const products = getAllProducts();
+  const products = getStoredProducts();
   return (
     <main className="bg-[#FAF9F6] text-[#30251F]">
 
