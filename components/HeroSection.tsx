@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -34,6 +33,14 @@ export interface HeroSlide {
   taglineRight: string;
   ctaLabel: string;
   ctaHref: string;
+  image: string;
+}
+
+export interface CollectionCard {
+  id: string;
+  title: string;
+  ctaLabel: string;
+  href: string;
   image: string;
 }
 
@@ -82,6 +89,33 @@ const DEFAULT_SLIDES: HeroSlide[] = [
   },
 ];
 
+const DEFAULT_COLLECTIONS: CollectionCard[] = [
+  {
+    id: "unstitched",
+    title: "UNSTITCHED",
+    ctaLabel: "SHOP NOW",
+    href: "/shop?category=unstitched",
+    image:
+      "https://sanaullastore.com/cdn/shop/files/maria-b-embroidered-suits-unstitched-3-piece-mb25vl-d-4a-luxury-collection_2.jpg?v=1756384550&width=2000",
+  },
+  {
+    id: "ready-to-wear",
+    title: "READY TO WEAR",
+    ctaLabel: "SHOP NOW",
+    href: "/shop?category=ready-to-wear",
+    image:
+      "https://uae.khaadi.com/dw/image/v2/BJTG_PRD/on/demandware.static/-/Library-Sites-KhaadiSharedLibrary/default/dw537caa60/14-6-23-mastani-homepage-category-banner-986x770.jpg",
+  },
+  {
+    id: "festive-edit",
+    title: "FESTIVE EDIT",
+    ctaLabel: "SHOP NOW",
+    href: "/shop?category=festive",
+    image:
+      "https://cdn.shopify.com/s/files/1/1592/0041/files/9_f049ab50-4d04-4449-ba8d-68763b04b9c5.jpg?v=1697716134&width=2000",
+  },
+];
+
 const BRAND_STRIP = [
   {
     name: "Khaadi",
@@ -121,12 +155,76 @@ const BRAND_STRIP = [
   },
 ];
 
+const TRUST_FEATURES = [
+  {
+    id: "authentic",
+    title: "Authentic Designer Fashion",
+    description:
+      "Discover carefully curated collections from Pakistan's leading fashion labels.",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="h-6 w-6"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      >
+        <path d="M12 2.8 14.5 8l5.7.8-4.1 4 .97 5.7L12 15.8l-5.07 2.7.97-5.7-4.1-4L9.5 8 12 2.8Z" />
+        <path d="m9.2 11.8 1.8 1.8 3.8-3.8" />
+      </svg>
+    ),
+  },
+  {
+    id: "delivery",
+    title: "Nationwide Delivery",
+    description:
+      "Your favourite styles delivered safely to your doorstep across Pakistan.",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="h-6 w-6"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      >
+        <path d="M3 6h11v11H3z" />
+        <path d="M14 10h4l3 3v4h-7z" />
+        <circle cx="7.5" cy="18" r="2" />
+        <circle cx="17.5" cy="18" r="2" />
+        <path d="M6 9h5M6 12h3" />
+      </svg>
+    ),
+  },
+  {
+    id: "cod",
+    title: "Cash on Delivery",
+    description:
+      "Shop with confidence and conveniently pay when your order arrives.",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="h-6 w-6"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      >
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M3 9h18" />
+        <circle cx="12" cy="14" r="2.5" />
+        <path d="M6.5 14h.01M17.5 14h.01" />
+      </svg>
+    ),
+  },
+];
+
 export default function HeroSection({
   slides = DEFAULT_SLIDES,
   images,
+  collections = DEFAULT_COLLECTIONS,
 }: {
   slides?: HeroSlide[];
   images?: string[];
+  collections?: CollectionCard[];
 }) {
   const items: HeroSlide[] = images?.length
     ? DEFAULT_SLIDES.map((slide, index) => ({
@@ -156,51 +254,41 @@ export default function HeroSection({
     );
   }, []);
 
+  const scrollBrands = useCallback(
+    (direction: "left" | "right") => {
+      const el = brandScrollRef.current;
+      if (!el) return;
 
-const scrollBrands = useCallback(
-  (direction: "left" | "right") => {
+      el.scrollBy({
+        left: direction === "left" ? -250 : 250,
+        behavior: "smooth",
+      });
+
+      window.setTimeout(updateBrandScroll, 350);
+    },
+    [updateBrandScroll]
+  );
+
+  useEffect(() => {
     const el = brandScrollRef.current;
     if (!el) return;
 
-    el.scrollBy({
-      left: direction === "left" ? -250 : 250,
-      behavior: "smooth",
-    });
-
-    requestAnimationFrame(() => {
-      updateBrandScroll();
-    });
-
-    setTimeout(() => {
-      updateBrandScroll();
-    }, 350);
-  },
-  [updateBrandScroll]
-);
-
-
-  
-useEffect(() => {
-  const el = brandScrollRef.current;
-  if (!el) return;
-
-  updateBrandScroll();
-
-  const resizeObserver = new ResizeObserver(() => {
     updateBrandScroll();
-  });
 
-  resizeObserver.observe(el);
+    const resizeObserver = new ResizeObserver(() => {
+      updateBrandScroll();
+    });
 
-  if (el.firstElementChild) {
-    resizeObserver.observe(el.firstElementChild);
-  }
+    resizeObserver.observe(el);
 
-  return () => {
-    resizeObserver.disconnect();
-  };
-}, [updateBrandScroll]);
+    if (el.firstElementChild) {
+      resizeObserver.observe(el.firstElementChild);
+    }
 
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, [updateBrandScroll]);
 
   const next = useCallback(() => {
     setActive((current) => (current + 1) % items.length);
@@ -216,14 +304,12 @@ useEffect(() => {
     setActive(index);
   }, []);
 
-  // Keep the active index valid when slide props change.
   useEffect(() => {
     setActive((current) =>
       items.length ? current % items.length : 0
     );
   }, [items.length]);
 
-  // Automatic slideshow.
   useEffect(() => {
     if (items.length <= 1 || isPaused) return;
 
@@ -232,7 +318,6 @@ useEffect(() => {
     return () => window.clearInterval(interval);
   }, [items.length, isPaused, next]);
 
-  // Keyboard navigation.
   const handleKeyDown = (
     event: React.KeyboardEvent<HTMLElement>
   ) => {
@@ -254,7 +339,6 @@ useEffect(() => {
   return (
     <div className="w-full">
       {/* ================= HERO SECTION ================= */}
-
       <section
         aria-label="IMPRESSION Featured Collection"
         aria-roledescription="carousel"
@@ -307,7 +391,6 @@ useEffect(() => {
         "
       >
         {/* BACKGROUND AMBIENT GLOW */}
-
         <div
           aria-hidden="true"
           className="
@@ -333,8 +416,7 @@ useEffect(() => {
           "
         />
 
-        {/* ================= RIGHT IMAGE STAGE ================= */}
-
+        {/* RIGHT IMAGE STAGE */}
         <div
           className="
             absolute inset-0
@@ -379,18 +461,12 @@ useEffect(() => {
                     transition-transform
                     duration-[7500ms]
                     ease-out
-                    ${
-                      isActive
-                        ? "scale-[1.045]"
-                        : "scale-100"
-                    }
+                    ${isActive ? "scale-[1.045]" : "scale-100"}
                   `}
                 />
               </div>
             );
           })}
-
-          {/* DESKTOP LEFT BLEND */}
 
           <div
             aria-hidden="true"
@@ -405,8 +481,6 @@ useEffect(() => {
             "
           />
 
-          {/* DESKTOP TOP VIGNETTE */}
-
           <div
             aria-hidden="true"
             className="
@@ -418,8 +492,6 @@ useEffect(() => {
               md:block
             "
           />
-
-          {/* MOBILE IMAGE BLEND */}
 
           <div
             aria-hidden="true"
@@ -447,8 +519,7 @@ useEffect(() => {
           />
         </div>
 
-        {/* ================= LEFT EDITORIAL CONTENT ================= */}
-
+        {/* LEFT EDITORIAL CONTENT */}
         <div
           className="
             relative z-10
@@ -478,8 +549,6 @@ useEffect(() => {
               lg:w-[46%]
             "
           >
-            {/* DECORATIVE ORNAMENT */}
-
             <div className="mb-4 flex items-center justify-center gap-3 sm:mb-5">
               <span className="h-px w-9 bg-gradient-to-r from-transparent to-[#DFB976] sm:w-14" />
 
@@ -509,8 +578,6 @@ useEffect(() => {
               <span className="h-px w-9 bg-gradient-to-l from-transparent to-[#DFB976] sm:w-14" />
             </div>
 
-            {/* EYEBROW */}
-
             <p
               className={`
                 ${playfair.className}
@@ -526,8 +593,6 @@ useEffect(() => {
             >
               {current.eyebrow}
             </p>
-
-            {/* HEADLINE */}
 
             <h1 className="flex flex-col items-center">
               <span
@@ -565,15 +630,11 @@ useEffect(() => {
               </span>
             </h1>
 
-            {/* GOLD SEPARATOR */}
-
             <div className="mt-4 flex items-center gap-2">
               <span className="h-px w-5 bg-[#DFB976]/50" />
               <span className="h-1 w-1 rounded-full bg-[#DFB976]" />
               <span className="h-px w-5 bg-[#DFB976]/50" />
             </div>
-
-            {/* SUBTITLE */}
 
             <p
               className="
@@ -590,8 +651,6 @@ useEffect(() => {
             >
               {current.subtitle}
             </p>
-
-            {/* TAGLINES */}
 
             <div
               className={`
@@ -611,8 +670,6 @@ useEffect(() => {
               <span className="h-1 w-1 rounded-full bg-[#E3BE78]" />
               <span>{current.taglineRight}</span>
             </div>
-
-            {/* CTA */}
 
             <div className="mt-7 sm:mt-8">
               <Link
@@ -660,16 +717,13 @@ useEffect(() => {
               </Link>
             </div>
 
-            {/* SMALL EDITORIAL FOOTNOTE */}
-
             <p className="mt-5 text-[9px] uppercase tracking-[0.3em] text-white/45">
               A celebration of timeless style
             </p>
           </div>
         </div>
 
-        {/* ================= SLIDER ARROWS ================= */}
-
+        {/* SLIDER ARROWS */}
         {items.length > 1 && (
           <>
             <button
@@ -746,8 +800,7 @@ useEffect(() => {
           </>
         )}
 
-        {/* ================= SLIDE INDICATORS ================= */}
-
+        {/* SLIDE INDICATORS */}
         {items.length > 1 && (
           <div
             role="group"
@@ -797,108 +850,293 @@ useEffect(() => {
       </section>
 
       {/* ================= BRAND STRIP ================= */}
-
-     
-{/* ================= BRAND STRIP ================= */}
-
-
-{/* ================= BRAND STRIP ================= */}
-
-<section
-  aria-label="Featured Pakistani fashion brands"
-  className="w-full border-y border-[#DED4C5] bg-[#FAF7F2] text-[#1D1815]"
->
-  <div className="mx-auto flex max-w-[1440px] items-center gap-2 px-3 py-4 sm:gap-4 sm:px-8 lg:px-14">
-
-    {/* LEFT BUTTON */}
-    <button
-      type="button"
-      onClick={() => scrollBrands("left")}
-      disabled={!canScrollLeft}
-      aria-label="Scroll brands left"
-      className="
-        flex h-10 w-10 shrink-0 items-center justify-center
-        rounded-full border border-[#76502B]
-        bg-[#76502B] text-white
-        shadow-md transition-all duration-300
-        hover:bg-[#4E321B] hover:border-[#4E321B]
-        hover:shadow-lg
-        disabled:cursor-not-allowed disabled:opacity-40
-        sm:h-11 sm:w-11
-      "
-    >
-      <svg width="19" height="19" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" strokeWidth="2.2"
-        strokeLinecap="round" strokeLinejoin="round">
-        <path d="M15 18l-6-6 6-6" />
-      </svg>
-    </button>
-
-    {/* SCROLL AREA */}
-    <div
-      ref={brandScrollRef}
-      onScroll={updateBrandScroll}
-      className="
-        min-w-0 flex-1 overflow-x-auto
-        overscroll-x-contain scroll-smooth
-        [scrollbar-width:none]
-        [&::-webkit-scrollbar]:hidden
-      "
-    >
-      <div className="flex w-max min-w-full items-center divide-x divide-[#DCD4C8]">
-
-        {BRAND_STRIP.map((brand) => (
-          <Link
-            key={brand.name}
-            href={brand.href}
-            className={`
-              flex shrink-0 items-center justify-center
-              whitespace-nowrap px-6 py-2
-              text-[#29231E]
-              transition-colors duration-300
-              hover:text-[#A77C43]
-              sm:px-9 lg:px-12
-              ${brand.style}
-            `}
+      <section
+        aria-label="Featured Pakistani fashion brands"
+        className="w-full border-y border-[#DED4C5] bg-[#FAF7F2] text-[#1D1815]"
+      >
+        <div className="mx-auto flex max-w-[1440px] items-center gap-2 px-3 py-4 sm:gap-4 sm:px-8 lg:px-14">
+          <button
+            type="button"
+            onClick={() => scrollBrands("left")}
+            disabled={!canScrollLeft}
+            aria-label="Scroll brands left"
+            className="
+              flex h-10 w-10 shrink-0 items-center justify-center
+              rounded-full border border-[#76502B]
+              bg-[#76502B] text-white
+              shadow-md transition-all duration-300
+              hover:bg-[#4E321B] hover:border-[#4E321B]
+              hover:shadow-lg
+              disabled:cursor-not-allowed disabled:opacity-40
+              sm:h-11 sm:w-11
+            "
           >
-            {brand.name}
-          </Link>
-        ))}
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
 
-      </div>
-    </div>
+          <div
+            ref={brandScrollRef}
+            onScroll={updateBrandScroll}
+            className="
+              min-w-0 flex-1 overflow-x-auto
+              overscroll-x-contain scroll-smooth
+              [scrollbar-width:none]
+              [&::-webkit-scrollbar]:hidden
+            "
+          >
+            <div className="flex w-max min-w-full items-center divide-x divide-[#DCD4C8]">
+              {BRAND_STRIP.map((brand) => (
+                <Link
+                  key={brand.name}
+                  href={brand.href}
+                  className={`
+                    flex shrink-0 items-center justify-center
+                    whitespace-nowrap px-6 py-2
+                    text-[#29231E]
+                    transition-colors duration-300
+                    hover:text-[#A77C43]
+                    sm:px-9 lg:px-12
+                    ${brand.style}
+                  `}
+                >
+                  {brand.name}
+                </Link>
+              ))}
+            </div>
+          </div>
 
-    {/* RIGHT BUTTON */}
-    <button
-      type="button"
-      onClick={() => scrollBrands("right")}
-      disabled={!canScrollRight}
-      aria-label="Scroll brands right"
-      className="
-        flex h-10 w-10 shrink-0 items-center justify-center
-        rounded-full border border-[#76502B]
-        bg-[#76502B] text-white
-        shadow-md transition-all duration-300
-        hover:bg-[#4E321B] hover:border-[#4E321B]
-        hover:shadow-lg
-        disabled:cursor-not-allowed disabled:opacity-40
-        sm:h-11 sm:w-11
-      "
-    >
-      <svg width="19" height="19" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" strokeWidth="2.2"
-        strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 18l6-6-6-6" />
-      </svg>
-    </button>
+          <button
+            type="button"
+            onClick={() => scrollBrands("right")}
+            disabled={!canScrollRight}
+            aria-label="Scroll brands right"
+            className="
+              flex h-10 w-10 shrink-0 items-center justify-center
+              rounded-full border border-[#76502B]
+              bg-[#76502B] text-white
+              shadow-md transition-all duration-300
+              hover:bg-[#4E321B] hover:border-[#4E321B]
+              hover:shadow-lg
+              disabled:cursor-not-allowed disabled:opacity-40
+              sm:h-11 sm:w-11
+            "
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </section>
 
-  </div>
-</section>
+      {/* ================= OUR COLLECTIONS ================= */}
+      <section
+        aria-label="Our Collections"
+        className="w-full bg-[#FAF7F2] px-3 py-6 sm:px-8 sm:py-10 lg:px-14 lg:py-12"
+      >
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-5 flex items-center justify-center gap-3 sm:mb-8 sm:gap-5">
+            <span className="h-px flex-1 max-w-[90px] bg-[#D8CFC2] sm:max-w-[140px]" />
 
+            <h2
+              className={`
+                ${playfair.className}
+                text-center text-xs font-medium uppercase
+                tracking-[0.26em] text-[#3A2F28]
+                sm:text-sm md:text-base
+              `}
+            >
+              OUR COLLECTIONS
+            </h2>
 
+            <span className="h-px flex-1 max-w-[90px] bg-[#D8CFC2] sm:max-w-[140px]" />
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-5 lg:gap-7">
+            {collections.map((card) => (
+              <Link
+                key={card.id}
+                href={card.href}
+                className="
+                  group/card relative block
+                  aspect-[3/4] w-full
+                  overflow-hidden rounded-xl
+                  bg-[#1D1612]
+                  shadow-sm transition-shadow duration-300
+                  hover:shadow-xl
+                  sm:aspect-[4/5] sm:rounded-2xl
+                "
+              >
+                <Image
+                  src={card.image}
+                  alt={card.title}
+                  fill
+                  unoptimized
+                  sizes="(max-width: 640px) 33vw, 33vw"
+                  className="
+                    object-cover object-top
+                    transition-transform duration-700 ease-out
+                    group-hover/card:scale-105
+                  "
+                />
+
+                <div
+                  aria-hidden="true"
+                  className="
+                    absolute inset-0
+                    bg-gradient-to-t
+                    from-[#140D09]/90
+                    via-[#140D09]/25
+                    to-transparent
+                  "
+                />
+
+                <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-2 pb-3 text-center sm:px-4 sm:pb-6">
+                  <h3
+                    className={`
+                      ${playfair.className}
+                      text-[11px] font-medium uppercase
+                      tracking-[0.08em] text-white
+                      sm:text-base sm:tracking-[0.12em]
+                      lg:text-xl
+                    `}
+                  >
+                    {card.title}
+                  </h3>
+
+                  <span
+                    className="
+                      mt-1 inline-flex items-center gap-1
+                      text-[9px] font-medium uppercase
+                      tracking-[0.14em] text-[#F2E3C6]
+                      transition-colors duration-300
+                      group-hover/card:text-[#DFB976]
+                      sm:mt-2 sm:gap-1.5 sm:text-xs
+                    "
+                  >
+                    <span>{card.ctaLabel}</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover/card:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= PREMIUM SERVICE FEATURES ================= */}
+      <section
+        aria-label="IMPRESSION Shopping Benefits"
+        className="w-full border-t border-[#E9E0D5] bg-[#F7F3ED] px-4 py-9 sm:px-8 sm:py-12 lg:px-14 lg:py-14"
+      >
+        <div className="mx-auto max-w-[1440px]">
+          {/* SECTION INTRO */}
+          <div className="mb-7 text-center sm:mb-9">
+            <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.32em] text-[#A17B50] sm:text-[10px]">
+              THE IMPRESSION PROMISE
+            </p>
+
+            <h2
+              className={`
+                ${playfair.className}
+                text-xl font-medium tracking-wide text-[#30251E]
+                sm:text-2xl lg:text-3xl
+              `}
+            >
+              An Experience Worth Shopping For
+            </h2>
+
+            <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-[#81776E] sm:text-sm">
+              Thoughtfully selected fashion, convenient shopping and service you can trust.
+            </p>
+          </div>
+
+          {/* RESPONSIVE FEATURE GRID — 3 BALANCED CARDS */}
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-3 lg:gap-6">
+            {TRUST_FEATURES.map((feature) => (
+              <div
+                key={feature.id}
+                className="
+                  group relative flex min-w-0
+                  flex-col items-center
+                  rounded-xl border border-[#E8DED1]
+                  bg-[#FFFEFC]
+                  px-5 py-6 text-center
+                  shadow-[0_3px_14px_rgba(53,37,22,0.025)]
+                  transition-all duration-300
+                  hover:-translate-y-1
+                  hover:border-[#B99A78]
+                  hover:shadow-[0_12px_28px_rgba(53,37,22,0.07)]
+                  sm:rounded-2xl sm:px-6 sm:py-8
+                "
+              >
+                {/* ICON */}
+                <div
+                  className="
+                    mb-4 flex h-12 w-12 shrink-0
+                    items-center justify-center
+                    rounded-full border border-[#E9D9C5]
+                    bg-[#F9F3EA] text-[#98744C]
+                    transition-all duration-300
+                    group-hover:border-[#98744C]
+                    group-hover:bg-[#98744C]
+                    group-hover:text-white
+                    sm:mb-5 sm:h-14 sm:w-14
+                  "
+                >
+                  {feature.icon}
+                </div>
+
+                {/* TITLE */}
+                <h3
+                  className={`
+                    ${playfair.className}
+                    text-base font-semibold
+                    leading-snug text-[#352920]
+                    lg:text-[17px]
+                  `}
+                >
+                  {feature.title}
+                </h3>
+
+                {/* DESCRIPTION */}
+                <p className="mt-2.5 max-w-[260px] text-xs leading-[1.8] text-[#81776E] sm:text-[13px]">
+                  {feature.description}
+                </p>
+
+                {/* BOTTOM DECORATION */}
+                <span className="mt-5 h-px w-8 bg-[#C7A77D] transition-all duration-300 group-hover:w-14" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ================= ANIMATIONS ================= */}
-
       <style jsx>{`
         @keyframes heroFade {
           from {

@@ -71,7 +71,7 @@ export default function Home() {
 
       {/* SHOPPING BENEFITS */}
 
-      <section className="bg-[#FAF9F6] border-b border-[#EAE5DE]">
+      {/* <section className="bg-[#FAF9F6] border-b border-[#EAE5DE]">
         <div className="max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-16 py-12 lg:py-16">
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-10">
@@ -99,7 +99,7 @@ export default function Home() {
 
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* SHOP BY OCCASION */}
 
