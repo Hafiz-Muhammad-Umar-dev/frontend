@@ -141,12 +141,75 @@ export default function HeroSection({
   const touchStartX = useRef<number | null>(null);
   const activeIndex = items.length ? active % items.length : 0;
 
+  // BRAND SCROLLER
+  const brandScrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateBrandScroll = useCallback(() => {
+    const el = brandScrollRef.current;
+    if (!el) return;
+
+    setCanScrollLeft(el.scrollLeft > 5);
+    setCanScrollRight(
+      el.scrollLeft + el.clientWidth < el.scrollWidth - 5
+    );
+  }, []);
+
+
+const scrollBrands = useCallback(
+  (direction: "left" | "right") => {
+    const el = brandScrollRef.current;
+    if (!el) return;
+
+    el.scrollBy({
+      left: direction === "left" ? -250 : 250,
+      behavior: "smooth",
+    });
+
+    requestAnimationFrame(() => {
+      updateBrandScroll();
+    });
+
+    setTimeout(() => {
+      updateBrandScroll();
+    }, 350);
+  },
+  [updateBrandScroll]
+);
+
+
+  
+useEffect(() => {
+  const el = brandScrollRef.current;
+  if (!el) return;
+
+  updateBrandScroll();
+
+  const resizeObserver = new ResizeObserver(() => {
+    updateBrandScroll();
+  });
+
+  resizeObserver.observe(el);
+
+  if (el.firstElementChild) {
+    resizeObserver.observe(el.firstElementChild);
+  }
+
+  return () => {
+    resizeObserver.disconnect();
+  };
+}, [updateBrandScroll]);
+
+
   const next = useCallback(() => {
     setActive((current) => (current + 1) % items.length);
   }, [items.length]);
 
   const previous = useCallback(() => {
-    setActive((current) => (current - 1 + items.length) % items.length);
+    setActive(
+      (current) => (current - 1 + items.length) % items.length
+    );
   }, [items.length]);
 
   const goToSlide = useCallback((index: number) => {
@@ -170,7 +233,9 @@ export default function HeroSection({
   }, [items.length, isPaused, next]);
 
   // Keyboard navigation.
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLElement>
+  ) => {
     if (event.key === "ArrowRight") {
       event.preventDefault();
       next();
@@ -199,7 +264,11 @@ export default function HeroSection({
         onMouseLeave={() => setIsPaused(false)}
         onFocus={() => setIsPaused(true)}
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          if (
+            !event.currentTarget.contains(
+              event.relatedTarget as Node | null
+            )
+          ) {
             setIsPaused(false);
           }
         }}
@@ -539,9 +608,7 @@ export default function HeroSection({
               `}
             >
               <span>{current.taglineLeft}</span>
-
               <span className="h-1 w-1 rounded-full bg-[#E3BE78]" />
-
               <span>{current.taglineRight}</span>
             </div>
 
@@ -731,116 +798,104 @@ export default function HeroSection({
 
       {/* ================= BRAND STRIP ================= */}
 
-      <section
-        aria-label="Our featured brands"
-        className="
-          w-full
-          border-y border-[#E6DFD3]
-          bg-[#FAF7F2]
-          text-[#1D1815]
-        "
-      >
-        <div
-          className="
-            mx-auto flex
-            max-w-[1440px]
-            items-center
-            gap-3
-            px-4
-            py-4
-            sm:gap-5
-            sm:px-8
-            lg:px-14
-          "
-        >
-          {/* BRAND LABEL */}
+     
+{/* ================= BRAND STRIP ================= */}
 
-          <div
-            className="
-              shrink-0
-              border-r border-[#DCD4C8]
-              pr-3
-              text-[9px]
-              font-bold
-              uppercase
-              leading-[1.6]
-              tracking-[0.15em]
-              sm:pr-5
-              sm:text-[10px]
-            "
-          >
-            OUR
-            <br />
-            BRANDS
-          </div>
 
-          {/* BRAND LINKS */}
+{/* ================= BRAND STRIP ================= */}
 
-          <div
-            className="
-              flex min-w-0 flex-1
-              items-center
-              overflow-x-auto
-              overscroll-x-contain
-              [scrollbar-width:none]
-              [&::-webkit-scrollbar]:hidden
-            "
-          >
-            <div
-              className="
-                flex min-w-max
-                items-center
-                justify-between
-                divide-x divide-[#DCD4C8]
-                md:w-full
-              "
-            >
-              {BRAND_STRIP.map((brand) => (
-                <Link
-                  key={brand.name}
-                  href={brand.href}
-                  className={`
-                    shrink-0
-                    px-4
-                    py-1
-                    text-center
-                    transition-colors
-                    duration-300
-                    hover:text-[#A77C43]
-                    sm:px-5
-                    lg:px-6
-                    ${brand.style}
-                  `}
-                >
-                  {brand.name}
-                </Link>
-              ))}
-            </div>
-          </div>
+<section
+  aria-label="Featured Pakistani fashion brands"
+  className="w-full border-y border-[#DED4C5] bg-[#FAF7F2] text-[#1D1815]"
+>
+  <div className="mx-auto flex max-w-[1440px] items-center gap-2 px-3 py-4 sm:gap-4 sm:px-8 lg:px-14">
 
-          {/* VIEW ALL */}
+    {/* LEFT BUTTON */}
+    <button
+      type="button"
+      onClick={() => scrollBrands("left")}
+      disabled={!canScrollLeft}
+      aria-label="Scroll brands left"
+      className="
+        flex h-10 w-10 shrink-0 items-center justify-center
+        rounded-full border border-[#76502B]
+        bg-[#76502B] text-white
+        shadow-md transition-all duration-300
+        hover:bg-[#4E321B] hover:border-[#4E321B]
+        hover:shadow-lg
+        disabled:cursor-not-allowed disabled:opacity-40
+        sm:h-11 sm:w-11
+      "
+    >
+      <svg width="19" height="19" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" strokeWidth="2.2"
+        strokeLinecap="round" strokeLinejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
 
+    {/* SCROLL AREA */}
+    <div
+      ref={brandScrollRef}
+      onScroll={updateBrandScroll}
+      className="
+        min-w-0 flex-1 overflow-x-auto
+        overscroll-x-contain scroll-smooth
+        [scrollbar-width:none]
+        [&::-webkit-scrollbar]:hidden
+      "
+    >
+      <div className="flex w-max min-w-full items-center divide-x divide-[#DCD4C8]">
+
+        {BRAND_STRIP.map((brand) => (
           <Link
-            href="/shop"
-            className="
-              hidden shrink-0
-              items-center gap-2
-              border-b border-[#A77C43]
-              pb-1
-              text-[10px]
-              font-semibold
-              tracking-[0.08em]
-              text-[#1D1815]
-              transition-colors
+            key={brand.name}
+            href={brand.href}
+            className={`
+              flex shrink-0 items-center justify-center
+              whitespace-nowrap px-6 py-2
+              text-[#29231E]
+              transition-colors duration-300
               hover:text-[#A77C43]
-              md:inline-flex
-            "
+              sm:px-9 lg:px-12
+              ${brand.style}
+            `}
           >
-            <span>VIEW ALL</span>
-            <span aria-hidden="true">→</span>
+            {brand.name}
           </Link>
-        </div>
-      </section>
+        ))}
+
+      </div>
+    </div>
+
+    {/* RIGHT BUTTON */}
+    <button
+      type="button"
+      onClick={() => scrollBrands("right")}
+      disabled={!canScrollRight}
+      aria-label="Scroll brands right"
+      className="
+        flex h-10 w-10 shrink-0 items-center justify-center
+        rounded-full border border-[#76502B]
+        bg-[#76502B] text-white
+        shadow-md transition-all duration-300
+        hover:bg-[#4E321B] hover:border-[#4E321B]
+        hover:shadow-lg
+        disabled:cursor-not-allowed disabled:opacity-40
+        sm:h-11 sm:w-11
+      "
+    >
+      <svg width="19" height="19" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" strokeWidth="2.2"
+        strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+
+  </div>
+</section>
+
+
 
       {/* ================= ANIMATIONS ================= */}
 

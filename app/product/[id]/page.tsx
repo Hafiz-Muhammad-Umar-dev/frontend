@@ -43,9 +43,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           <p className="mt-4 text-sm"><span className="font-semibold">Fabric:</span> {p.fabric}</p>
           <AddToCart id={p.id} sizes={p.sizes} />
           <ul className="mt-10 pt-6 border-t border-[#EDE7DF] text-sm text-[#716B63] space-y-2">
-            <li>Delivery in 3–5 working days across Pakistan</li>
-            <li>Cash on delivery available</li>
-            <li>Exchange within 7 days</li>
+            <li>Cash on delivery available</li>            
           </ul>
         </div>
       </div>

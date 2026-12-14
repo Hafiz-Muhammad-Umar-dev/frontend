@@ -49,7 +49,7 @@ export default function Header() {
           }`}
         >
           {/* Announcement */}
-          <div
+          {/* <div
             className={`overflow-hidden bg-[#30251F] text-center transition-all duration-300 ${
               scrolled ? "max-h-0 opacity-0" : "max-h-10 py-2 opacity-100"
             }`}
@@ -61,7 +61,7 @@ export default function Header() {
                 {" "} · Authentic Pakistani Designer Collections
               </span>
             </p>
-          </div>
+          </div> */}
 
           <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-10">
             <div
